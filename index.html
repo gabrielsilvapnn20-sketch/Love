@@ -72,6 +72,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .soma{display:flex;justify-content:center;gap:clamp(28px,8vw,80px);font-size:15px}
 .soma b{display:block;font:400 clamp(26px,7vw,42px)/1.3 Anton,Impact,sans-serif}
 
+/* nossa música */
+#nossa{padding-block:60px 30px;text-align:center}
+#nossa h2{margin-bottom:6px}
+.tela{max-width:640px;margin:26px auto 18px;background:#fffaf3;padding:10px 10px 34px;transform:rotate(-1.5deg);box-shadow:0 12px 22px #6b0a1266}
+.tela>div{aspect-ratio:16/9;min-height:200px;width:100%;background:#2a060a}
+.tela iframe{display:block;width:100%;height:100%;border:0}
+#nossa a{display:inline-block;padding:10px;color:var(--gold);font-weight:700}
+
 /* fotos */
 #fotos{padding-block:70px 60px}
 .marco{text-align:center;max-width:620px;margin:64px auto 22px}
@@ -199,6 +207,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <div class="soma"><div><b id="th"></b>horas com você</div><div><b id="tm"></b>minutos de nós dois</div></div>
 </section>
 
+<section id="nossa" class="wrap">
+  <h2>Nossa música</h2><p>Culpa do Amor, de Henrique e Juliano</p>
+  <div class="tela"><div><div id="yt"></div></div></div>
+  <a href="https://youtu.be/O47QoCAQH-Q" target="_blank" rel="noopener">Ouvir no YouTube</a>
+</section>
+
 <section id="fotos" class="wrap">
   <h2>A nossa<br>história</h2>
   <div class="marco"><p class="num">12 de julho</p><p>Nosso primeiro beijo. Foi aqui que tudo começou, e desse dia em diante a gente nunca mais se largou.</p></div>
@@ -241,7 +255,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </section>
 </main>
 
-<div id="som"><button id="toca" aria-label="Tocar música"></button><p><span id="musica">Noite feliz</span><small>Caixinha de música</small></p></div>
+<div id="som"><button id="toca" aria-label="Tocar música"></button><p><span id="musica">Culpa do Amor</span><small id="quemtoca">Henrique e Juliano</small></p></div>
 
 <div id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button id="x">Fechar</button><div id="palco"></div><p id="leg"></p><nav><button id="ant">Anterior</button><button id="prox">Próxima</button></nav></div>
 
@@ -340,11 +354,23 @@ const TEMAS=[['Noite feliz',.52,'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D
 ['Valsa da despedida',.58,'G4 1 C5 1.5 C5 .5 C5 1 E5 1 D5 1.5 C5 .5 D5 1 E5 1 C5 1.5 C5 .5 E5 1 G5 1 A5 3 A5 1 G5 1.5 E5 .5 E5 1 C5 1 D5 1.5 C5 .5 D5 1 E5 1 C5 1.5 A4 .5 A4 1 G4 1 C5 5']].map(([n,b,s])=>{const a=s.split(' '),l=[];for(let i=0;i<a.length;i+=2)l.push([N[a[i]],a[i+1]*b]);return{n,l}});
 let ac,tocando=false,tema=0,nota=0,prox=0,timer;
 const plim=(f,t,d)=>{for(const[m,g]of[[1,.16],[2,.06],[4,.025]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f*2*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0004,t+1.1+d*.6);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.2+d*.6)}};
-const agenda=()=>{while(prox<ac.currentTime+.35){const T=TEMAS[tema];if(nota===0)$('musica').textContent=T.n;const[f,d]=T.l[nota];plim(f,prox,d);prox+=d;if(++nota>=T.l.length){nota=0;tema=(tema+1)%TEMAS.length}}};
+const agenda=()=>{while(prox<ac.currentTime+.35){const T=TEMAS[tema];if(nota===0){$('musica').textContent=T.n;$('quemtoca').textContent='Caixinha de música'}const[f,d]=T.l[nota];plim(f,prox,d);prox+=d;if(++nota>=T.l.length){nota=0;tema=(tema+1)%TEMAS.length}}};
 const icone=()=>{$('toca').innerHTML=tocando?'<svg width="18" height="18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z" fill="currentColor"/></svg>':'<svg width="18" height="18" aria-hidden="true"><path d="M4 1l13 8-13 8z" fill="currentColor"/></svg>';$('toca').setAttribute('aria-label',tocando?'Pausar música':'Tocar música')};
-function toca(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);prox=ac.currentTime+.15;timer=setInterval(agenda,100);tocando=true}catch(e){tocando=false}icone()}
-function para(){clearInterval(timer);tocando=false;icone()}
-$('toca').onclick=()=>tocando?para():toca();icone();
+function tocaCaixa(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);prox=ac.currentTime+.15;timer=setInterval(agenda,100);tocando=true}catch(e){tocando=false}icone()}
+/* nossa música, pelo player oficial do YouTube; se ele falhar, entra a caixinha de música */
+const MUSICA='O47QoCAQH-Q';
+let yt=null,modo='espera',querTocar=false,avisoT;
+const usaCaixa=()=>{if(modo==='caixa')return;modo='caixa';clearTimeout(avisoT);$('musica').textContent=TEMAS[tema].n;$('quemtoca').textContent='Caixinha de música';if(querTocar)tocaCaixa()};
+const tocaYt=()=>{yt.playVideo();clearTimeout(avisoT);avisoT=setTimeout(()=>{if(modo==='yt'&&querTocar&&!tocando)$('quemtoca').textContent='Toque no play do vídeo para ouvir'},3500)};
+function toca(){querTocar=true;if(modo==='yt')tocaYt();else if(modo==='caixa')tocaCaixa()}
+function para(){querTocar=false;clearTimeout(avisoT);if(modo==='yt')yt.pauseVideo();clearInterval(timer);tocando=false;icone()}
+window.onYouTubeIframeAPIReady=()=>{if(modo==='caixa')return;const j=new YT.Player('yt',{videoId:MUSICA,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,hl:'pt-BR'},events:{
+ onReady:()=>{if(modo==='caixa')return;yt=j;modo='yt';clearTimeout(limite);if(querTocar)tocaYt()},
+ onStateChange:e=>{if(modo!=='yt')return;if(e.data===1){tocando=querTocar=true;clearTimeout(avisoT);$('quemtoca').textContent='Henrique e Juliano'}else if(e.data===2){tocando=false}else if(e.data===0){j.seekTo(0);j.playVideo()}icone()},
+ onError:usaCaixa}})};
+const limite=setTimeout(usaCaixa,15000);
+{const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=usaCaixa;document.head.append(e)}
+$('toca').onclick=()=>{if(tocando)return para();if(modo==='yt'&&querTocar)$('nossa').scrollIntoView({behavior:calmo?'auto':'smooth'});toca()};icone();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&tocando){para();document.addEventListener('visibilitychange',()=>toca(),{once:true})}});
 
 /* abrir e fechar o presente */
