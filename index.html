@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Presente da Lara Júlia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Tem um presente esperando você abrir.">
+<meta property="og:title" content="Um presente para Lara Júlia">
+<meta property="og:description" content="Toque para abrir.">
+<meta property="og:image" content="https://gabrielsilvapnn20-sketch.github.io/love/capa.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#df1f26">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#df1f26;--deep:#c4171f;--wine:#7d0d18;--cream:#fdf0e4;--gold:#ffcf87;--ink:#2a1210;--night:#0c1a3f;--sea:#0f4a6e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--red);overflow-x:clip}
+body{margin:0;background:var(--red);color:var(--cream);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+body.fechado{overflow:hidden;height:100dvh}
+h1,h2,p,figure{margin:0}
+h1,h2,.num{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08}
+h2{font-size:clamp(46px,11vw,92px)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding-inline:20px}
+.mini{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill{display:inline-block;background:var(--cream);color:var(--wine);font-weight:700;padding:15px 28px;min-height:50px;border-radius:99px;box-shadow:0 10px 24px #6b0a1255}
+
+/* capa */
+#capa{position:fixed;inset:0;z-index:50;background:var(--red);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.5vh,34px);text-align:center;padding:20px;transition:opacity .7s,visibility .7s}
+#capa.fora{opacity:0;visibility:hidden}
+.v25{position:absolute;inset:0;display:grid;place-items:center;font:400 min(95vh,125vw)/1 Anton,Impact,sans-serif;color:var(--deep);pointer-events:none;user-select:none}
+#capa>*{position:relative}#capa>.v25,#capa>.neve,#capa>.bola{position:absolute}
+.nome{font:400 clamp(50px,15vw,96px)/1.4 Anton,Impact,sans-serif;text-transform:uppercase}
+#caixa{width:min(66vw,37vh,330px);overflow:visible;display:block;filter:drop-shadow(0 22px 18px #6b0a1266)}
+#abrir{animation:pulsa 1.8s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.04)}}
+#laco,#tampa,#cartao{transition:transform 1s cubic-bezier(.3,.9,.3,1),opacity .7s}
+#cartao{transform:translateY(60px);opacity:0}
+.aberta #laco{transform:translateY(-150px);opacity:0}
+.aberta #tampa{transform:translate(150px,-210px) rotate(24deg);opacity:0;transition-delay:.35s}
+.aberta #cartao{transform:translateY(-75px);opacity:1;transition-delay:.8s;transition-duration:1.4s,.3s}
+.aberta .txt,.aberta #abrir{opacity:0;transition:opacity .4s;animation:none}
+.bola{position:absolute;top:0;transform-origin:50% 0;animation:balanca 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes balanca{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.neve{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.6;animation:cai linear infinite}
+@keyframes cai{to{transform:translate(30px,105vh)}}
+
+/* abertura */
+#inicio{position:relative;overflow:hidden;padding:clamp(170px,30vh,270px) 0 56px}
+#inicio h1{font-size:clamp(76px,min(22vw,19vh),210px);line-height:1.05;position:relative}
+#inicio h1 span{display:block;color:var(--gold);line-height:1.2}
+#inicio p{position:relative;max-width:30em}
+#inicio .bola{right:9%;width:clamp(105px,24vw,190px)}
+.fita{background:var(--cream);color:var(--red);transform:rotate(-3deg);margin-inline:-20px;overflow:hidden;white-space:nowrap;box-shadow:0 10px 20px #6b0a1244}
+.fita div{display:inline-block;font:400 clamp(26px,6vw,42px)/1.75 Anton,Impact,sans-serif;animation:corre 32s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* contador */
+#tempo{padding-block:90px 40px;text-align:center}
+#dias{font-size:clamp(150px,46vw,390px);line-height:1.1}
+#tempo h2{font-size:clamp(34px,8vw,64px)}
+.rel{color:var(--gold);font-size:18px;margin:12px 0 32px;font-variant-numeric:tabular-nums}
+.rel b{font:400 30px/1 Anton,Impact,sans-serif}
+.bilhetes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:760px;margin:auto}
+.bilhetes div{background:radial-gradient(circle at 0 50%,var(--red) 8px,#0000 9px),radial-gradient(circle at 100% 50%,var(--red) 8px,#0000 9px),var(--cream);color:var(--ink);border-radius:12px;padding:14px 4px;font-size:13px;font-weight:700;line-height:1.25}
+.bilhetes div:last-child{background-color:var(--gold)}
+.bilhetes b{display:block;font:400 clamp(34px,9vw,58px)/1.3 Anton,Impact,sans-serif;color:var(--red)}
+.bengala{height:9px;max-width:760px;margin:34px auto 24px;background:repeating-linear-gradient(120deg,var(--cream) 0 10px,#0000 10px 20px)}
+.soma{display:flex;justify-content:center;gap:clamp(28px,8vw,80px);font-size:15px}
+.soma b{display:block;font:400 clamp(26px,7vw,42px)/1.3 Anton,Impact,sans-serif}
+
+/* fotos */
+#fotos{padding-block:70px 60px}
+.marco{text-align:center;max-width:620px;margin:64px auto 22px}
+.marco .num{font-size:clamp(38px,9.5vw,72px);color:var(--gold)}
+.varal{display:flex;flex-wrap:wrap;justify-content:center;row-gap:26px;margin-inline:-14px}
+.item{width:50%;position:relative;padding:20px 5px 0}
+.item:last-child:nth-child(odd){width:78%}
+.fio{position:absolute;inset:0 0 auto;width:100%;height:44px;overflow:visible}
+.pol{display:block;width:100%;text-align:left;background:#fffaf3;color:var(--ink);padding:8px 8px 14px;transform:rotate(var(--r));transform-origin:50% 0;box-shadow:0 12px 22px #6b0a1266;position:relative;transition:transform .3s}
+.pol:hover{transform:rotate(0)}
+.pol::before{content:"";position:absolute;z-index:1;top:-11px;left:calc(50% - 6px);width:12px;height:28px;border-radius:2px;background:linear-gradient(90deg,#b98549,#e6bd84 45%,#a87339)}
+.pol img,.pol video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#3a1512}
+.pol span{display:block;margin-top:10px;font-size:15px;font-weight:700;line-height:1.3}
+.pol small{display:block;font-size:14px;font-weight:700;color:var(--red);margin-bottom:2px}
+@media(min-width:720px){.item,.item:last-child:nth-child(odd){width:33.33%;padding-inline:14px}.pol{padding:12px 12px 20px;transform:rotate(calc(var(--r)*.55))}.pol span{font-size:17px}}
+
+/* visor */
+#visor{position:fixed;inset:0;z-index:60;background:#2a060af5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 12px 16px;text-align:center;touch-action:pan-y pinch-zoom}
+#visor.on{display:flex}
+#palco{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+#palco>*{max-width:100%;max-height:100%;min-height:0;border:8px solid #fffaf3;border-bottom-width:12px;object-fit:contain}
+#leg{max-width:34em;font-weight:700}
+#visor nav{display:flex;gap:12px}
+#visor nav button,#x{min-width:52px;height:48px;padding:0 20px;border-radius:99px;background:var(--cream);color:var(--wine);font-weight:700}
+#x{position:absolute;top:10px;right:12px}
+
+/* carta */
+#carta{background:#fbe6d8;color:var(--ink);padding:72px 14px}
+.papel{position:relative;max-width:720px;margin:auto;background:repeating-linear-gradient(-45deg,var(--red) 0 16px,#fff 16px 30px,#1c5a40 30px 46px,#fff 46px 60px);padding:10px;box-shadow:0 18px 40px #7d0d1833}
+.folha{background:#fffdf9;padding:clamp(24px,6vw,60px)}
+.papel h2{color:var(--red);font-size:clamp(42px,11vw,72px);margin:4px 0 20px}
+.folha p{font-size:18px;line-height:1.75;margin-bottom:1.1em}
+.folha .capit::first-letter{font:400 84px/.86 Anton,Impact,sans-serif;float:left;color:var(--red);padding:8px 12px 0 0}
+.selo{float:right;width:92px;padding:7px;background:radial-gradient(circle,#0000 3px,var(--red) 3.5px) -5px -5px/10px 10px;transform:rotate(3deg);margin:0 0 14px 14px}
+.selo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.ass{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #d9b9a6;padding-top:22px}
+.ass b{font:400 44px/1.2 Anton,Impact,sans-serif;color:var(--red);display:block;text-transform:uppercase}
+.lacre{width:78px;height:78px;border-radius:46% 54% 50% 50%/52% 48% 54% 46%;background:radial-gradient(circle at 35% 28%,#ee5a5c,var(--deep) 50%,var(--wine));display:grid;place-items:center;box-shadow:0 6px 12px #7d0d1866,inset 0 0 0 8px #0000001c;font:400 34px/1 Anton,Impact,sans-serif;color:#ffd9cf}
+
+/* virada */
+#virada{position:relative;background:linear-gradient(#0a1234,#1b2a66 55%,#5b3c78 82%,#d9826b);text-align:center;overflow:hidden;padding:110px 0 190px}
+#ceu{position:absolute;inset:0;width:100%;height:100%}
+#virada .wrap{position:relative;pointer-events:none}
+#virada button{pointer-events:auto;margin-top:34px}
+#virada h2{font-size:clamp(50px,14vw,130px)}
+.regua{display:flex;justify-content:center;gap:clamp(14px,5vw,44px);margin:26px 0;font-variant-numeric:tabular-nums}
+.regua b{display:block;font:400 clamp(50px,15vw,120px)/1.2 Anton,Impact,sans-serif;color:var(--gold)}
+.mar{position:absolute;left:0;bottom:-1px;width:100%;height:90px;display:block}
+
+/* ondas */
+#ondas{background:var(--sea);text-align:center;overflow:hidden;padding-top:20px}
+#ondas .wrap{padding-bottom:36px}
+.onda{display:block;scroll-margin-block:90px;position:relative;width:100%;height:104px;margin-top:-20px;padding:34px 20px 0;font-size:18px;font-weight:700;line-height:1.3;transition:transform .35s}
+.onda svg{position:absolute;left:-4%;top:0;width:108%;height:134px;pointer-events:none;transition:transform .8s}
+.onda span{position:relative;display:block;max-width:26em;margin:auto}
+.onda.foi svg{transform:translateX(2.6%)}
+.onda.foi span{animation:pula .5s}
+@keyframes pula{40%{transform:translateY(-14px)}}
+.onda:focus-visible{outline-offset:-6px}
+#fimondas{background:#f0d3a0;color:#4c2c12;position:relative;padding:30px 20px 34px;font-weight:700}
+
+/* final */
+#fim{text-align:center;padding:110px 0 90px;position:relative;overflow:hidden}
+#fim h2{font-size:clamp(62px,17vw,170px);margin-bottom:40px}
+#fim .wrap{position:relative}
+
+#som{position:fixed;inset:auto 0 0;z-index:40;background:#2a060a;color:var(--gold);display:flex;align-items:center;gap:14px;padding:8px 18px;height:64px}
+#som button{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--wine);display:grid;place-items:center;flex:none}
+#som p{font-weight:700;line-height:1.25}#som small{display:block;font-weight:400;font-size:14px;color:#f3d9c6}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition-duration:.01s!important}.neve{display:none}}
+</style>
+</head>
+<body class="fechado">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gOuro" cx=".33" cy=".28" r=".8"><stop offset="0" stop-color="#fff0c4"/><stop offset=".35" stop-color="#e2ab4f"/><stop offset="1" stop-color="#7d4a14"/></radialGradient>
+<radialGradient id="gVinho" cx=".33" cy=".28" r=".8"><stop offset="0" stop-color="#c24a5c"/><stop offset=".4" stop-color="#6d1026"/><stop offset="1" stop-color="#2c0410"/></radialGradient>
+<radialGradient id="gSombra" cx=".33" cy=".28" r=".8"><stop offset=".45" stop-color="#3a0a00" stop-opacity="0"/><stop offset="1" stop-color="#3a0a00" stop-opacity=".55"/></radialGradient>
+<linearGradient id="gFita" x1="0" x2="1"><stop offset="0" stop-color="#c08a3a"/><stop offset=".5" stop-color="#ffe3a3"/><stop offset="1" stop-color="#b27a2c"/></linearGradient>
+<linearGradient id="gEsq" y2="1" x2="0"><stop offset="0" stop-color="#b3172a"/><stop offset="1" stop-color="#7a0c1b"/></linearGradient>
+<linearGradient id="gDir" y2="1" x2="0"><stop offset="0" stop-color="#860f20"/><stop offset="1" stop-color="#4d0612"/></linearGradient>
+<linearGradient id="gTopo"><stop offset="0" stop-color="#cf2638"/><stop offset="1" stop-color="#a01426"/></linearGradient>
+<radialGradient id="gLuz" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#b56a35"/><stop offset="1" stop-color="#2b0509"/></radialGradient>
+<clipPath id="cBola"><circle cx="50" cy="350" r="46"/></clipPath>
+<symbol id="ouro" viewBox="0 0 100 400"><path d="M50 0V296" stroke="#ffdf9e" stroke-width="1.6"/><circle cx="50" cy="294" r="6" fill="none" stroke="#e2ab4f" stroke-width="3"/><rect x="40" y="299" width="20" height="12" rx="2" fill="url(#gFita)"/><circle cx="50" cy="350" r="46" fill="url(#gOuro)"/><g clip-path="url(#cBola)" fill="none"><path d="M0 326q50 18 100 0M0 366q50 18 100 0" stroke="#b3172a" stroke-width="8"/><path d="M0 343q50 19 100 0" stroke="#fff0d6" stroke-width="12"/></g><circle cx="50" cy="350" r="46" fill="url(#gSombra)"/><ellipse cx="34" cy="328" rx="9" ry="6" fill="#fff" opacity=".6" transform="rotate(-35 34 328)"/></symbol>
+<symbol id="vinho" viewBox="0 0 100 400"><path d="M50 0V296" stroke="#ffdf9e" stroke-width="1.6"/><circle cx="50" cy="294" r="6" fill="none" stroke="#e2ab4f" stroke-width="3"/><rect x="40" y="299" width="20" height="12" rx="2" fill="url(#gFita)"/><circle cx="50" cy="350" r="46" fill="url(#gVinho)"/><g fill="#ffcf87"><circle cx="30" cy="352" r="3"/><circle cx="52" cy="332" r="2.5"/><circle cx="68" cy="356" r="3.2"/><circle cx="46" cy="374" r="2.6"/><circle cx="74" cy="334" r="2"/><circle cx="26" cy="372" r="2"/></g><ellipse cx="34" cy="326" rx="9" ry="6" fill="#fff" opacity=".45" transform="rotate(-35 34 326)"/></symbol>
+</defs></svg>
+
+<div id="capa">
+  <div class="v25" aria-hidden="true">25</div><div class="neve" aria-hidden="true"></div>
+  <svg class="bola" style="left:4%;width:66px;height:264px;margin-top:-160px" aria-hidden="true"><use href="#ouro"/></svg>
+  <svg class="bola" style="right:6%;width:58px;height:232px;margin-top:-140px;animation-delay:-2s" aria-hidden="true"><use href="#vinho"/></svg>
+  <div class="txt"><p class="mini">Um presente de Gabriel para</p><p class="nome">Lara Júlia</p></div>
+  <svg id="caixa" viewBox="0 0 320 316" aria-hidden="true">
+    <path d="M28 124 160 70 292 124 160 180Z" fill="url(#gLuz)"/>
+    <g id="cartao"><rect x="55" y="40" width="210" height="118" rx="16" fill="#fdf0e4"/><text x="160" y="76" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="17" fill="#2a1210">Feliz Natal, meu amor</text><text x="160" y="132" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="44" fill="#df1f26">LARA JÚLIA</text></g>
+    <path d="M28 124 160 180V312L28 250Z" fill="url(#gEsq)"/><path d="M292 124 160 180V312L292 250Z" fill="url(#gDir)"/>
+    <path d="M80 146 108 158V288L80 274.500Z" fill="url(#gFita)"/><path d="M240 146 212 158V288L240 274.500Z" fill="url(#gFita)"/>
+    <g id="tampa">
+      <path d="M16 112 160 172V208L16 148Z" fill="#a81527"/><path d="M304 112 160 172V208L304 148Z" fill="#720b1a"/>
+      <path d="M16 112 160 56 304 112 160 172Z" fill="url(#gTopo)"/>
+      <path d="M75 136.600 101 147.400 245 89 219 79Z" fill="#f0c273"/><path d="M245 136.600 219 147.400 75 89 101 79Z" fill="#ffdd98"/>
+      <path d="M75 136.600 101 147.400V183.400L75 172.600Z" fill="url(#gFita)"/><path d="M245 136.600 219 147.400V183.400L245 172.600Z" fill="#b98236"/>
+    </g>
+    <g id="laco"><path d="M156 108C130 128 116 134 104 134L112 120 100 112C124 110 140 106 156 100Z" fill="#c68f3f"/><path d="M164 108C190 128 204 134 216 134L208 120 220 112C196 110 180 106 164 100Z" fill="#b27a2c"/><path d="M160 104C130 62 88 48 84 76 80 104 126 114 160 104Z" fill="url(#gFita)"/><path d="M160 104C190 62 232 48 236 76 240 104 194 114 160 104Z" fill="url(#gFita)"/><path d="M152 100C132 78 106 68 101 80 98 94 126 102 152 100ZM168 100C188 78 214 68 219 80 222 94 194 102 168 100Z" fill="#8f5c1d"/><rect x="146" y="88" width="28" height="27" rx="9" fill="#f4cb80"/></g>
+  </svg>
+  <button class="pill" id="abrir">Toque para abrir o presente</button>
+</div>
+
+<main>
+<section id="inicio">
+  <div class="v25" aria-hidden="true">25</div>
+  <svg class="bola" viewBox="0 0 100 400" style="top:-190px" id="bolaG" aria-hidden="true"><use href="#ouro"/></svg>
+  <div class="wrap"><h1 tabindex="-1">Feliz<br>Natal, <span>Lara Júlia</span></h1>
+  <p>Vai descendo devagar. Cada pedacinho aqui eu fiz pensando em você.</p></div>
+</section>
+<div class="fita" aria-hidden="true"><div id="fita"></div></div>
+
+<section id="tempo" class="wrap">
+  <p class="mini">Desde o nosso primeiro beijo, em 12 de julho</p>
+  <div id="dias" class="num">166</div><h2>dias sem desgrudar</h2>
+  <p class="rel">e mais <b id="h">0</b> h <b id="m">00</b> min <b id="s">00</b> s</p>
+  <div class="bilhetes"><div><b id="bm">5</b>meses</div><div><b id="bd">13</b><i id="bdl" style="font-style:normal">dias</i></div><div><b id="bn">33</b>dias de namoro</div><div><b>1º</b>Natal juntos</div></div>
+  <div class="bengala"></div>
+  <div class="soma"><div><b id="th"></b>horas com você</div><div><b id="tm"></b>minutos de nós dois</div></div>
+</section>
+
+<section id="fotos" class="wrap">
+  <h2>A nossa<br>história</h2>
+  <div class="marco"><p class="num">12 de julho</p><p>Nosso primeiro beijo. Foi aqui que tudo começou, e desse dia em diante a gente nunca mais se largou.</p></div>
+  <div class="varal" data-g="0"></div>
+  <div class="marco"><p class="num">22 de novembro</p><p>O dia em que começamos a namorar. A gente já era um do outro fazia tempo, só faltava dizer em voz alta.</p></div>
+  <div class="varal" data-g="1"></div>
+  <div class="marco"><p class="num">Todo dia nosso</p><p>Destas eu não guardei a data. Guardei o que importa: você estava em todas.</p></div>
+  <div class="varal" data-g="2"></div>
+</section>
+
+<section id="carta"><div class="papel"><div class="folha">
+  <div class="selo"><img src="rua.jpg" alt="Gabriel dando um beijo no rosto da Lara Júlia" loading="lazy"></div>
+  <p class="mini" style="color:#7d0d18;margin:0">Para Lara Júlia</p>
+  <h2>Meu amor,</h2>
+  <p class="capit">Esse é o nosso primeiro Natal juntos, e eu queria te dar uma coisa que não acabasse quando o papel de presente fosse pro lixo. Então juntei um pouquinho de nós dois aqui.</p>
+  <p>No dia 12 de julho eu te beijei pela primeira vez. Desde então a gente não desgrudou mais. No dia 22 de novembro você virou minha namorada, mas a verdade é que meu coração já tinha decidido bem antes.</p>
+  <p>Olhando essas fotos, eu percebi que quase nenhuma é perfeita. Tem foto tremida, foto escura, foto cortada. E são as minhas preferidas, porque em todas elas eu estou do lado de quem eu queria estar.</p>
+  <p>Obrigado por cada abraço, cada risada e cada dia comum que você deixou especial. Que venham muitos Natais, muitas viradas e muitas fotos tortas. Eu quero viver tudo isso com você.</p>
+  <div class="ass"><div>Com todo o meu amor,<b>Gabriel</b></div><div class="lacre" aria-hidden="true">G</div></div>
+</div></div></section>
+
+<section id="virada">
+  <canvas id="ceu" aria-hidden="true"></canvas>
+  <div class="wrap"><p id="vt" style="font-size:20px">Falta pouco para a nossa primeira virada</p><h2 id="vh">Vem, 2027</h2>
+  <div class="regua" id="regua"><div><b id="rd"></b>dias</div><div><b id="rh"></b>horas</div><div><b id="rm"></b>min</div><div><b id="rs"></b>seg</div></div>
+  <p>Meu primeiro abraço do ano já tem dona.</p>
+  <button class="pill" id="fogos">Soltar fogos</button></div>
+  <svg class="mar" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40q150-34 300 0t300 0 300 0 300 0V90H0Z" fill="#2b6f94"/><path d="M0 62q100-26 200 0t200 0 200 0 200 0 200 0 200 0V90H0Z" fill="#0f4a6e"/></svg>
+</section>
+
+<section id="ondas">
+  <div class="wrap"><h2>Sete ondas</h2><p>Toque em cada uma para a gente pular junto. Tem um pedido meu dentro de todas.</p></div>
+  <div id="lista"></div>
+  <p id="fimondas" aria-live="polite">Faltam 7 ondas</p>
+</section>
+
+<section id="fim"><div class="neve" aria-hidden="true"></div><div class="wrap">
+  <h2>Te amo<br>neste ano<br>e em todos<br>os próximos</h2>
+  <button class="pill" id="denovo">Fechar o presente e abrir de novo</button></div>
+</section>
+</main>
+
+<div id="som"><button id="toca" aria-label="Tocar música"></button><p><span id="musica">Noite feliz</span><small>Caixinha de música</small></p></div>
+
+<div id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button id="x">Fechar</button><div id="palco"></div><p id="leg"></p><nav><button id="ant">Anterior</button><button id="prox">Próxima</button></nav></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* FOTOS E VÍDEOS: g = 0 antes do namoro, 1 depois do namoro, 2 sem data. Para incluir mais, acrescente uma linha. */
+const FOTOS=[
+ {g:0,v:'gracinha.mp4',f:'gracinha.jpg',d:'24 de outubro',t:'Eu tentando falar sério e você fazendo gracinha'},
+ {g:0,f:'arrumados.jpg',t:'Arrumados e sem conseguir disfarçar a felicidade'},
+ {g:0,v:'cafune.mp4',f:'cafune.jpg',d:'21 de novembro',t:'Cafuné de madrugada, sem pressa nenhuma'},
+ {g:1,f:'flores.jpg',d:'27 de novembro',t:'Flores para a minha flor, com cinco dias de namoro'},
+ {g:1,f:'maos.jpg',d:'Fim de novembro',t:'Mão na mão e esse sorriso que me desmonta',p:'50% 25%'},
+ {g:2,f:'cabeca.jpg',t:'Cabeça com cabeça, e o resto do mundo sumiu',p:'50% 78%'},
+ {g:2,f:'abraco.jpg',t:'Meu lugar favorito é esse abraço',p:'50% 60%'},
+ {g:2,f:'beijo.jpg',t:'A foto saiu tremida, mas o beijo foi certeiro',p:'50% 85%'},
+ {g:2,f:'perto.jpg',t:'Perto demais da câmera, pertinho de você'},
+ {g:2,f:'festa.jpg',t:'Noite de festa com três sorrisões',p:'50% 85%'},
+ {g:2,f:'pose.jpg',t:'Eu na pose, e você nem viu que era foto',p:'50% 70%'},
+ {g:2,f:'latinhas.jpg',t:'Um brinde no escuro com a melhor companhia',p:'50% 70%'},
+ {g:2,f:'mesa.jpg',t:'Você comendo linda, e eu fazendo graça',p:'50% 60%'},
+ {g:2,f:'rua.jpg',t:'Um beijo no meio da rua, para todo mundo ver'},
+ {g:2,f:'vermelho.jpg',t:'Você de vermelho, e eu bobo do seu lado',p:'50% 70%'}
+];
+const giros=[-3,2.5,-1.5,3,2,-2.5], cores=['#ffd27a','#59c08a','#ff8a5c','#fff3d6'];
+document.querySelectorAll('.varal').forEach(v=>v.innerHTML=FOTOS.map((o,i)=>o.g!=v.dataset.g?'':`<figure class="item" style="--r:${giros[i%6]}deg"><svg class="fio" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q50 26 100 6" fill="none" stroke="#5a0c14" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg class="fio" aria-hidden="true">${[8,30,70,92].map((x,k)=>`<g fill="${cores[(i+k)%4]}"><circle cx="${x}%" cy="${k%3?21:15}" r="11" opacity=".25"/><circle cx="${x}%" cy="${k%3?21:15}" r="5.500"/></g>`).join('')}</svg><button class="pol" data-i="${i}">${o.v?`<video src="${o.v}" poster="${o.f}" muted loop playsinline preload="metadata" aria-label="${o.t}"></video>`:`<img src="${o.f}" alt="${o.t}" loading="lazy" style="object-position:${o.p||'50% 40%'}">`}<span>${o.d?`<small>${o.d}</small>`:''}${o.t}</span></button></figure>`).join(''));
+
+const olhoVideo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calmo?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});
+document.querySelectorAll('.pol video').forEach(v=>olhoVideo.observe(v));
+
+/* visor de fotos */
+let at=0,quem,voltaSom=false;
+const mostra=i=>{at=(i+FOTOS.length)%FOTOS.length;const o=FOTOS[at];
+ $('palco').innerHTML=o.v?`<video src="${o.v}" poster="${o.f}" controls playsinline loop></video>`:`<img src="${o.f}" alt="${o.t}">`;
+ $('leg').textContent=(o.d?o.d+'. ':'')+o.t;
+ if(o.v){if(tocando){voltaSom=true;para()}$('palco').firstChild.play().catch(()=>{})}else if(voltaSom){voltaSom=false;toca()}};
+const fecha=()=>{$('visor').classList.remove('on');$('palco').innerHTML='';document.body.style.overflow='';if(voltaSom){voltaSom=false;toca()}quem?.focus({preventScroll:true})};
+$('fotos').onclick=e=>{const b=e.target.closest('.pol');if(!b)return;quem=b;$('visor').classList.add('on');document.body.style.overflow='hidden';mostra(+b.dataset.i);$('x').focus()};
+$('x').onclick=fecha;$('ant').onclick=()=>mostra(at-1);$('prox').onclick=()=>mostra(at+1);
+$('visor').onclick=e=>{if(e.target===$('palco')||e.target===$('visor'))fecha()};
+addEventListener('keydown',e=>{if(!$('visor').classList.contains('on'))return;
+ if(e.key==='Escape')fecha();if(e.key==='ArrowLeft')mostra(at-1);if(e.key==='ArrowRight')mostra(at+1);
+ if(e.key==='Tab'){const l=['x','ant','prox'].map($),k=l.indexOf(document.activeElement);e.preventDefault();l[(k+(e.shiftKey?2:1))%3].focus()}});
+let tx=0;$('visor').addEventListener('touchstart',e=>tx=e.touches.length>1?null:e.touches[0].clientX,{passive:true});
+$('visor').addEventListener('touchend',e=>{if(tx===null||e.target.tagName==='VIDEO')return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)mostra(at+(d<0?1:-1))});
+
+/* enfeites */
+$('fita').textContent='Feliz Natal ✦ Feliz Ano Novo ✦ Eu te amo ✦ Boas festas ✦ Vem, 2027 ✦ '.toUpperCase().repeat(6);
+document.querySelectorAll('.neve').forEach(n=>n.innerHTML=Array.from({length:26},()=>{const t=3+Math.random()*6,d=8+Math.random()*10;return`<i style="left:${Math.random()*100}%;width:${t}px;height:${t}px;animation-duration:${d}s;animation-delay:-${Math.random()*d}s"></i>`}).join(''));
+
+/* tempo, sempre no horário de Brasília */
+const BEIJO=Date.UTC(2026,6,12,3),NAMORO=Date.UTC(2026,10,22,3),VIRADA=Date.UTC(2027,0,1,3),DIA=864e5;
+const pt=n=>n.toLocaleString('pt-BR'),dd=n=>String(n).padStart(2,'0');let festa=false;
+const relogio=()=>{const n=Date.now(),p=n-BEIJO,b=new Date(n-3*36e5);
+ $('dias').textContent=pt(Math.floor(p/DIA));$('h').textContent=Math.floor(p%DIA/36e5);$('m').textContent=dd(Math.floor(p%36e5/6e4));$('s').textContent=dd(Math.floor(p%6e4/1e3));
+ let me=(b.getUTCFullYear()-2026)*12+b.getUTCMonth()-6;if(b.getUTCDate()<12)me--;
+ const di=Math.round((Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate())-Date.UTC(2026,6+me,12))/DIA);
+ $('bm').textContent=me;$('bd').textContent=di;$('bdl').textContent=di===1?'dia':'dias';$('bn').textContent=pt(Math.floor((n-NAMORO)/DIA));
+ $('th').textContent=pt(Math.floor(p/36e5));$('tm').textContent=pt(Math.floor(p/6e4));
+ const f=VIRADA-n;
+ if(f>0){$('rd').textContent=Math.floor(f/DIA);$('rh').textContent=dd(Math.floor(f%DIA/36e5));$('rm').textContent=dd(Math.floor(f%36e5/6e4));$('rs').textContent=dd(Math.floor(f%6e4/1e3))}
+ else if(!festa){festa=true;$('vt').textContent='A nossa primeira virada chegou';$('vh').textContent='Feliz 2027, meu amor';$('regua').hidden=true;$('regua').style.display='none';for(let i=0;i<8;i++)setTimeout(estoura,i*350)}};
+
+/* fogos */
+const cv=$('ceu'),cx=cv.getContext('2d');let L=0,A=0,ps=[],visivel=false,rodando=false,ultimo=0;
+const estrelas=Array.from({length:90},()=>[Math.random(),Math.random()*.7,Math.random()*1.3+.4]);
+const ajusta=()=>{const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);L=r.width;A=r.height;cv.width=L*q;cv.height=A*q;cx.setTransform(q,0,0,q,0,0);pinta(0)};
+const estoura=(x,y)=>{x=typeof x==='number'?x:L*(.12+Math.random()*.76);y=typeof y==='number'?y:A*(.08+Math.random()*.42);
+ const c=['#ffcf87','#ff6b6b','#ffffff','#8fd8ff','#ff9ecb'][Math.random()*5|0],cor=Math.random()<.35;
+ for(let i=0;i<64;i++){const a=i/64*Math.PI*2,k=cor?0:1.2+Math.random()*2.6;
+  ps.push({x,y,vx:cor?Math.pow(Math.sin(a),3)*3:Math.cos(a)*k,vy:cor?-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16*3:Math.sin(a)*k,c,v:1})}
+ if(ps.length>900)ps.splice(0,ps.length-900);liga()};
+const pinta=dt=>{cx.clearRect(0,0,L,A);cx.fillStyle='#fff';for(const[x,y,r]of estrelas){cx.globalAlpha=.6;cx.beginPath();cx.arc(x*L,y*A,r,0,7);cx.fill()}
+ for(const p of ps){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.975,dt);p.vy=p.vy*Math.pow(.975,dt)+.018*dt;p.v-=.011*dt;if(p.v<=0)continue;cx.globalAlpha=p.v;cx.strokeStyle=p.c;cx.lineWidth=2.4;cx.lineCap='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*4,p.y-p.vy*4);cx.stroke()}
+ cx.globalAlpha=1;ps=ps.filter(p=>p.v>0)};
+const passo=t=>{const dt=Math.min((t-ultimo)/16.7,3);ultimo=t;pinta(Math.max(dt,0));if(ps.length&&visivel)requestAnimationFrame(passo);else rodando=false};
+const liga=()=>{if(!rodando&&visivel){rodando=true;ultimo=performance.now();requestAnimationFrame(passo)}};
+const olhoTam=new ResizeObserver(ajusta);olhoTam.observe(cv);
+const olhoCeu=new IntersectionObserver(e=>{visivel=e[0].isIntersecting;if(visivel)liga()});olhoCeu.observe($('virada'));
+setInterval(()=>{if(visivel&&!calmo&&!document.hidden)estoura()},1500);
+cv.onclick=e=>{const r=cv.getBoundingClientRect();estoura(e.clientX-r.left,e.clientY-r.top)};
+$('fogos').onclick=()=>{for(let i=0;i<7;i++)setTimeout(estoura,i*170)};
+relogio();setInterval(relogio,1000);
+
+/* sete ondas */
+const PEDIDOS=['Mais beijos como o de 12 de julho','Viagens só de nós dois','Saúde para a gente e para quem a gente ama','Paciência nos dias difíceis','Risada até a barriga doer','Muitas fotos tortas para guardar','Você do meu lado na próxima virada'];
+const ord=i=>i+1+'ª onda',tons=['#145a80','#1a6b90','#237f9f','#3295ad','#4aabba','#6cc1c6','#94d6d2'];let pulos=0;
+$('lista').innerHTML=PEDIDOS.map((p,i)=>`<button class="onda" data-i="${i}" style="color:${i>2?'#062c40':'#fff'}"><svg viewBox="0 0 1200 134" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26q${i%2?'100 -34 200':'150 -36 300'} 0${(i%2?' t200 0':' t300 0').repeat(i%2?5:3)}V134H0Z" fill="${tons[i]}" stroke="#fff" stroke-width="5" vector-effect="non-scaling-stroke"/></svg><span>${ord(i)}</span></button>`).join('');
+$('lista').onclick=e=>{const b=e.target.closest('.onda');if(!b||b.classList.contains('foi'))return;b.classList.add('foi');b.lastChild.textContent=PEDIDOS[b.dataset.i];pulos++;
+ const r=7-pulos;$('fimondas').textContent=r>1?`Faltam ${r} ondas`:r?'Falta 1 onda':'Pulamos as sete. Agora 2027 é nosso.'};
+
+/* caixinha de música: melodias em domínio público, tocadas nota a nota */
+const N={C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784,A5:880};
+const TEMAS=[['Noite feliz',.52,'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6'],
+['Valsa da despedida',.58,'G4 1 C5 1.5 C5 .5 C5 1 E5 1 D5 1.5 C5 .5 D5 1 E5 1 C5 1.5 C5 .5 E5 1 G5 1 A5 3 A5 1 G5 1.5 E5 .5 E5 1 C5 1 D5 1.5 C5 .5 D5 1 E5 1 C5 1.5 A4 .5 A4 1 G4 1 C5 5']].map(([n,b,s])=>{const a=s.split(' '),l=[];for(let i=0;i<a.length;i+=2)l.push([N[a[i]],a[i+1]*b]);return{n,l}});
+let ac,tocando=false,tema=0,nota=0,prox=0,timer;
+const plim=(f,t,d)=>{for(const[m,g]of[[1,.16],[2,.06],[4,.025]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f*2*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0004,t+1.1+d*.6);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.2+d*.6)}};
+const agenda=()=>{while(prox<ac.currentTime+.35){const T=TEMAS[tema];if(nota===0)$('musica').textContent=T.n;const[f,d]=T.l[nota];plim(f,prox,d);prox+=d;if(++nota>=T.l.length){nota=0;tema=(tema+1)%TEMAS.length}}};
+const icone=()=>{$('toca').innerHTML=tocando?'<svg width="18" height="18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z" fill="currentColor"/></svg>':'<svg width="18" height="18" aria-hidden="true"><path d="M4 1l13 8-13 8z" fill="currentColor"/></svg>';$('toca').setAttribute('aria-label',tocando?'Pausar música':'Tocar música')};
+function toca(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);prox=ac.currentTime+.15;timer=setInterval(agenda,100);tocando=true}catch(e){tocando=false}icone()}
+function para(){clearInterval(timer);tocando=false;icone()}
+$('toca').onclick=()=>tocando?para():toca();icone();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tocando){para();document.addEventListener('visibilitychange',()=>toca(),{once:true})}});
+
+/* abrir e fechar o presente */
+const tudo=document.querySelector('main');tudo.inert=true;$('som').inert=true;
+$('abrir').onclick=()=>{if($('capa').classList.contains('aberta'))return;$('capa').classList.add('aberta');toca();
+ setTimeout(()=>{scrollTo(0,0);$('capa').classList.add('fora');document.body.classList.remove('fechado');tudo.inert=$('som').inert=false;document.querySelector('h1').focus({preventScroll:true})},calmo?500:3300)};
+$('caixa').onclick=()=>$('abrir').click();
+$('denovo').onclick=()=>{$('capa').classList.remove('aberta','fora');document.body.classList.add('fechado');tudo.inert=$('som').inert=true;scrollTo(0,0);$('abrir').focus()};
+}
+</script>
+</body>
+</html>
